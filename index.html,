@@ -1,8 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOKBERE FASHION</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#fff8ef}
+.header{background:#000;color:#fff;text-align:center;padding:20px 10px}
+.header h1{color:#FFC700;margin:0;font-size:32px}
+.hero{background:#E67E00;color:#fff;text-align:center;padding:40px 20px}
+.hero h2{font-size:36px;margin:0}
+.wa{background:#25D366;color:#fff;padding:15px 25px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;font-size:18px}
+.welcome{background:#fff;text-align:center;padding:20px;font-style:italic}
+.produk{padding:20px;text-align:center}
+.grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.card{background:#fff;border-radius:15px;overflow:hidden;width:48%;box-shadow:0 2px 8px #ccc}
+.card img{width:100%;height:220px;object-fit:cover}
+.card p{padding:10px;font-weight:bold;margin:0}
+.harga{color:#E67E00;padding-bottom:15px;display:block}
+</style>
+</head>
+<body>
+<div class="header"><h1>LOKBERE FASHION</h1><p>Grosir & Ecer | Kemeja Papua | Makassar - Jayapura</p></div>
+<div class="welcome">Terima kasih telah mengunjungi Lokbere Fashion di kota kami.<br>Kami siap melayani Anda dengan senang hati.</div>
+<div class="hero"><h2>Kemeja Papua Keren & Berkualitas</h2><p>Harga Grosir Mulai 75rb • Bisa COD • Kirim Seluruh Indonesia</p><br><a class="wa" href="https://wa.me/6281234567890">Order Via WhatsApp</a>
 <br><br>
 <a href="https://tiktok.com/@lokberefashion" style="background:#000;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px;">TikTok</a>
 <a href="https://facebook.com/lokberefashion" style="background:#1877F2;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px;">Facebook</a>
 <a href="https://instagram.com/lokberefashion" style="background:#E1306C;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px;">Instagram</a>
-
-<a href="https://tiktok.com/@lokberefashion" style="background:#000;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px;">TikTok</a>
-<a href="https://facebook.com/lokberefashion" style="background:#1877F2;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px;">Facebook</a>
-<a href="https://instagram.com/lokberefashion" style="background:#E1306C;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px;">Instagram</a>
+</div>
+<div class="produk"><h2>🔥 Koleksi Rasta - Best Seller</h2>
+<div class="grid">
+<div class="card"><img src="images%20(11).jpeg"><p>Kemeja Rasta 1</p><span class="harga">Rp 125.000</span></div>
+<div class="card"><img src="images%20(12).jpeg"><p>Kemeja Rasta 2</p><span class="harga">Rp 125.000</span></div>
+<div class="card"><img src="images%20(13).jpeg"><p>Kemeja Rasta 3</p><span class="harga">Rp 125.000</span></div>
+<div class="card"><img src="images%20(14).jpeg"><p>Kemeja Rasta 4</p><span class="harga">Rp 125.000</span></div>
+</div></div>
+</body>
+</html>
