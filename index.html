@@ -30,15 +30,19 @@ body{margin:0;font-family:Arial,sans-serif;background:#fff8ef}
 <div class="produk"><h2>🔥 Koleksi Rasta - Best Seller</h2>
 <div class="grid">
 
-<div class="card"><img src="images%20(10).jpeg"><p>Tas Pinggang Bob Marley</p><span class="harga">Rp 150.000</span></div>
-<div class="card"><img src="images%20(11).jpeg"><p>Tas Ransel Rasta</p><span class="harga">Rp 250.000</span></div>
-<div class="card"><img src="images%20(12).jpeg"><p>Tas Serut Rasta</p><span class="harga">Rp 100.000</span></div>
-<div class="card"><img src="images%20(13).jpeg"><p>Tas Rasta 4</p><span class="harga">Rp 200.000</span></div>
-<div class="card"><img src="images%20(14).jpeg"><p>Tas Rasta 5</p><span class="harga">Rp 200.000</span></div>
-<div class="card"><img src="images%20(15).jpeg"><p>Tas Rasta 6</p><span class="harga">Rp 200.000</span></div>
-<div class="card"><img src="images%20(16).jpeg"><p>Tas Rasta 7</p><span class="harga">Rp 200.000</span></div>
-<div class="card"><img src="images%20(17).jpeg"><p>Tas Rasta 8</p><span class="harga">Rp 200.000</span></div>
-<div class="card"><img src="images%20(18).jpeg"><p>Tas Rasta 9</p><span class="harga">Rp 200.000</span></div>
+<div class="grid" id="produk"></div>
+
+<script>
+let produk = document.getElementById("produk");
+for(let i=10; i<=29; i++){
+  produk.innerHTML += `
+  <div class="card">
+    <img src="images%20(${i}).jpeg">
+    <p>Tas Rasta ${i-9}</p>
+    <span class="harga">Rp 200.000</span>
+  </div>`;
+}
+</script>
  </div>
  </div>
  </body>
