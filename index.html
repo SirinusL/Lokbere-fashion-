@@ -10,8 +10,8 @@ body{margin:0;font-family:Arial;background:#f5f5f5}
 .cari{width:100%;padding:10px;border:none;border-radius:8px;margin-top:8px;box-sizing:border-box}
 .banner{width:100%}
 .kategori{display:flex;overflow:auto;background:white;padding:10px;gap:10px;text-align:center}
-.kategori div{min-width:70px;font-size:12px}
-.kategori span{font-size:28px}
+.kategori button{min-width:70px;border:1px solid #eee;background:white;border-radius:10px;padding:8px;font-size:12px;cursor:pointer}
+.kategori button.aktif{background:#ee4d2d;color:white}
 .judul{padding:10px;font-weight:bold;background:white;margin-top:8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
 .card{background:white;border-radius:8px;overflow:hidden}
@@ -28,21 +28,20 @@ body{margin:0;font-family:Arial;background:#f5f5f5}
 
 <div class="top">
 <b>LOKBERE FASHION</b>
-<input class="cari" placeholder="Cari Kaos Rasta, Tas Rasta, Topi...">
+<input class="cari" id="cari" onkeyup="cariProduk()" placeholder="Cari Kaos Rasta, Tas Rasta, Topi...">
 </div>
 
 <img class="banner" src="images%20(1).jpeg">
 
 <div class="kategori">
-<div><span>👕</span><br>Kaos</div>
-<div><span>👜</span><br>Tas</div>
-<div><span>🧢</span><br>Topi</div>
-<div><span>🔥</span><br>Promo</div>
-<div><span>📦</span><br>Grosir</div>
-<div><span>🚚</span><br>COD</div>
+<button onclick="filterProduk('semua',this)" class="aktif">🔥<br>Semua</button>
+<button onclick="filterProduk('kaos',this)">👕<br>Kaos</button>
+<button onclick="filterProduk('tas',this)">👜<br>Tas</button>
+<button onclick="filterProduk('topi',this)">🧢<br>Topi</button>
+<button onclick="filterProduk('promo',this)">🔥<br>Promo</button>
 </div>
 
-<div class="judul">🔥 Semua Produk - 50 Foto - Harga Grosir Mulai 75rb</div>
+<div class="judul" id="judulKat">🔥 Semua Produk - 50 Foto</div>
 
 <div class="grid" id="produk"></div>
 
@@ -50,12 +49,42 @@ body{margin:0;font-family:Arial;background:#f5f5f5}
 <a class="wa" href="https://wa.me/6285820772211?text=Halo%20Lokbere%20Fashion,%20saya%20mau%20pesan">💬 CHAT WA - PESAN SEKARANG - BISA COD</a>
 
 <script>
-var tempat = document.getElementById("produk");
-var isi = "";
+var semuaProduk = [];
 for(var i=1; i<=50; i++){
-  isi += '<div class="card"><img src="images%20(' + i + ').jpeg" onerror="this.parentElement.style.display=\'none\'"><p>Produk Rasta ' + i + '</p><div class="harga">Rp 75.000</div><div class="terjual">⭐ 4.9 | Terjual 100+</div><a class="beli" href="https://wa.me/6285820772211?text=Saya%20mau%20pesan%20Produk%20' + i + '">BELI SEKARANG</a></div>';
+  var kat = "kaos";
+  if(i>=16 && i<=35) kat = "tas";
+  if(i>=36) kat = "topi";
+  if(i==5 || i==10) kat = "promo";
+  semuaProduk.push({no:i, kat:kat});
 }
-tempat.innerHTML = isi;
+function tampilkan(katPilih, kataCari){
+  var tempat = document.getElementById("produk");
+  var isi = "";
+  for(var j=0;j<semuaProduk.length;j++){
+    var p = semuaProduk[j];
+    if(katPilih!=="semua" && p.kat!==katPilih) continue;
+    var nama = "Kaos Rasta "+p.no;
+    if(p.kat=="tas") nama = "Tas Rasta "+p.no;
+    if(p.kat=="topi") nama = "Topi Rasta "+p.no;
+    if(kataCari && nama.toLowerCase().indexOf(kataCari.toLowerCase())<0) continue;
+    var harga = p.kat=="tas" ? "Rp 200.000" : "Rp 75.000";
+    isi += '<div class="card"><img src="images%20('+p.no+').jpeg" onerror="this.parentElement.style.display=\'none\'"><p>'+nama+'</p><div class="harga">'+harga+'</div><div class="terjual">⭐ 4.9 | Terjual 100+</div><a class="beli" href="https://wa.me/6285820772211?text=Saya%20mau%20pesan%20'+nama+'">BELI SEKARANG</a></div>';
+  }
+  tempat.innerHTML = isi;
+  document.getElementById("judulKat").innerHTML = "🔥 Kategori: "+katPilih+" - Silahkan Pilih";
+}
+function filterProduk(kat, tombol){
+  var semuaTombol = document.querySelectorAll(".kategori button");
+  for(var k=0;k<semuaTombol.length;k++){ semuaTombol[k].classList.remove("aktif"); }
+  tombol.classList.add("aktif");
+  tampilkan(kat, "");
+  window.scrollTo(0, 300);
+}
+function cariProduk(){
+  var kata = document.getElementById("cari").value;
+  tampilkan("semua", kata);
+}
+tampilkan("semua", "");
 </script>
 
 </body>
