@@ -71,7 +71,7 @@ function tampilkan(katPilih, kataCari){
     if(p.kat=="tas") nama = "Tas Rasta "+p.no;
     if(p.kat=="topi") nama = "Topi Rasta "+p.no;
     if(kataCari && nama.toLowerCase().indexOf(kataCari.toLowerCase())<0) continue;
-    var harga = p.kat=="tas" ? "Rp 200.000" : "Rp 285.000";
+    var harga = p.kat=="tas" ? "Rp 206.000" : "Rp 285.000";
     isi += '<div class="card"><img src="images%20('+p.no+').jpeg" onerror="this.parentElement.style.display=\'none\'"><p>'+nama+'</p><div class="harga">'+harga+'</div><div class="terjual">⭐ 4.9 | Terjual 100+</div><a class="beli" href="https://wa.me/6285820772211?text=Saya%20mau%20pesan%20'+nama+'">BELI SEKARANG</a></div>';
   }
   tempat.innerHTML = isi;
